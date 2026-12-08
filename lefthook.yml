@@ -1,0 +1,15 @@
+pre-commit:
+  parallel: false
+  commands:
+    bun-fmt:
+      run: bun fmt --staged
+
+pre-push:
+  parallel: false
+  commands:
+    format-check:
+      run: bun run format:check
+    typecheck:
+      run: bun run typecheck
+    test:
+      run: bun run test

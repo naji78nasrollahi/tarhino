@@ -1,0 +1,35 @@
+{
+  "name": "tarhino",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun x turbo run dev",
+    "dev:web": "bun x turbo run dev --filter=@tarhino/web",
+    "dev:api": "bun x turbo run dev --filter=@tarhino/api",
+    "build": "bun x turbo run build",
+    "format": "bun fmt --no-script",
+    "format:check": "bun fmt --no-script --check",
+    "typecheck": "bun x turbo run typecheck",
+    "check": "bun fmt --no-script --check && bun x turbo run typecheck",
+    "test": "bun x turbo run test",
+    "db:generate": "bun --filter @tarhino/db db:generate",
+    "db:migrate": "bun --filter @tarhino/db db:migrate",
+    "db:push": "bun --filter @tarhino/db db:push",
+    "db:studio": "bun --filter @tarhino/db db:studio",
+    "prepare": "bun x lefthook install"
+  },
+  "devDependencies": {
+    "lefthook": "2.3.2",
+    "turbo": "2.11.14",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "bun": ">=1.4.0",
+    "node": ">=22.12.0"
+  }
+}

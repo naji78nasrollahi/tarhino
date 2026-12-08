@@ -1,0 +1,33 @@
+{
+  "name": "@tarhino/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "db:generate": "bun x prisma generate",
+    "db:migrate": "bun x prisma migrate dev",
+    "db:push": "bun x prisma db push",
+    "db:studio": "bun x prisma studio",
+    "typecheck": "bun check --no-script",
+    "build": "bun check --no-script",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@prisma/client-runtime-utils": "7.10.1",
+    "dotenv": "18.0.10",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/pg": "8.23.1",
+    "prisma": "7.10.1"
+  }
+}
